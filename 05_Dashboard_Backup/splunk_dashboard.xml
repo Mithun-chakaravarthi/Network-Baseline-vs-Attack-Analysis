@@ -1,0 +1,110 @@
+<dashboard version="1.1" theme="dark">
+  <label>Network Baseline vs Attack Analysis</label>
+  <description>Comparative network traffic analysis and TCP SYN port scan detection using Wireshark, Nmap and Splunk.
+ Copy description</description>
+  <row>
+    <panel>
+      <single>
+        <title>Baseline Packet Count</title>
+        <search>
+          <query>index=network_lab sourcetype=network_packets_csv source="lab_baseline.csv"
+| stats count as total_packets</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="drilldown">none</option>
+      </single>
+    </panel>
+    <panel>
+      <single>
+        <title>Attack Packet Count</title>
+        <search>
+          <query>index=network_lab sourcetype=network_packets_csv source="attack_scan.csv"
+| stats count as total_packets</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="drilldown">none</option>
+      </single>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <chart>
+        <title>Traffic Rate Comparison (Packets/sec)</title>
+        <search>
+          <query>index=network_lab sourcetype=network_packets_csv
+| eval packet_time=tonumber(frame_time_epoch)
+| stats count as packets min(packet_time) as start_time max(packet_time) as end_time by source
+| eval duration=end_time-start_time
+| eval packets_per_sec=round(packets/duration,2)
+| eval Traffic=if(source="lab_baseline.csv","Baseline","Attack")
+| table Traffic packets_per_sec</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="charting.chart">column</option>
+        <option name="charting.drilldown">none</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <chart>
+        <title>Unique Destination Ports (SYN Traffic)</title>
+        <search>
+          <query>index=network_lab sourcetype=network_packets_csv
+tcp_flags_syn="True" tcp_flags_ack="False"
+| stats dc(tcp_dstport) as unique_ports by source
+| eval Traffic=if(source="lab_baseline.csv","Baseline","Attack")
+| table Traffic unique_ports</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="charting.chart">column</option>
+        <option name="charting.drilldown">none</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <chart>
+        <title>TCP Flag Analysis</title>
+        <search>
+          <query>index=network_lab sourcetype=network_packets_csv
+| eval Flag=case(
+    tcp_flags_syn="True" AND tcp_flags_ack="False","SYN",
+    tcp_flags_syn="True" AND tcp_flags_ack="True","SYN-ACK",
+    tcp_flags_reset="True" AND tcp_flags_ack="True","RST-ACK",
+    tcp_flags_reset="True","RST",
+    tcp_flags_ack="True","ACK",
+    true(),"Other")
+| eval Traffic=if(source="lab_baseline.csv","Baseline","Attack")
+| chart count over Flag by Traffic</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="charting.chart">column</option>
+        <option name="charting.drilldown">none</option>
+      </chart>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <table>
+        <title>TCP SYN Port Scan Detection</title>
+        <search>
+          <query>index=network_lab sourcetype=network_packets_csv
+tcp_flags_syn="True" tcp_flags_ack="False"
+| stats count as syn_packets dc(tcp_dstport) as unique_ports by source ip_src ip_dst
+| where unique_ports &gt;= 100
+| eval detection="Potential TCP SYN Port Scan"
+| table ip_src ip_dst syn_packets unique_ports detection</query>
+          <earliest>0</earliest>
+          <latest></latest>
+        </search>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+</dashboard>
