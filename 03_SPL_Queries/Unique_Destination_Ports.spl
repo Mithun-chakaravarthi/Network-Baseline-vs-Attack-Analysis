@@ -1,0 +1,3 @@
+index=network_lab sourcetype=network_packets_csv tcp_flags_syn="True" tcp_flags_ack="False"
+| eval traffic_type=case(source="lab_baseline.csv","Baseline",source="attack_scan.csv","Attack")
+| stats dc(tcp_dstport) AS unique_destination_ports BY traffic_type

@@ -1,0 +1,4 @@
+index=network_lab sourcetype=network_packets_csv
+| eval _time=tonumber(frame_time_epoch)
+| eval traffic_type=case(source="lab_baseline.csv","Baseline",source="attack_scan.csv","Attack")
+| timechart span=1s count BY traffic_type limit=0 useother=f usenull=f

@@ -1,0 +1,512 @@
+{
+    "title": "Network Baseline vs Attack Analysis",
+    "description": "Network traffic comparison and TCP SYN port scan detection using Splunk.",
+    "inputs": {
+        "input_global_trp": {
+            "options": {
+                "defaultValue": "-24h@h,now",
+                "token": "global_time"
+            },
+            "title": "Global Time Range",
+            "type": "input.timerange"
+        }
+    },
+    "defaults": {
+        "dataSources": {
+            "ds.search": {
+                "options": {
+                    "queryParameters": {
+                        "earliest": "$global_time.earliest$",
+                        "latest": "$global_time.latest$"
+                    }
+                }
+            },
+            "ds.spl2": {
+                "options": {
+                    "queryParameters": {
+                        "earliest": "$global_time.earliest$",
+                        "latest": "$global_time.latest$"
+                    }
+                }
+            }
+        },
+        "visualizations": {
+            "global": {
+                "showProgressBar": true
+            }
+        }
+    },
+    "visualizations": {
+        "viz_2LbIXi4P": {
+            "dataSources": {
+                "primary": "ds_cLtgupy0"
+            },
+            "options": {
+                "backgroundColor": "#101820",
+                "dataValuesDisplay": "off",
+                "legendDisplay": "right",
+                "legendMode": "standard",
+                "legendTruncation": "ellipsisMiddle",
+                "lineWidth": 2,
+                "nullValueDisplay": "gaps",
+                "seriesColorsByField": {
+                    "Attack": "#ef4444",
+                    "Baseline": "#22c55e"
+                },
+                "showIndependentYRanges": false,
+                "showOverlayY2Axis": false,
+                "showRoundedY2AxisLabels": false,
+                "showSplitSeries": false,
+                "showY2MajorGridLines": true,
+                "xAxisLabelRotation": 0,
+                "xAxisTitleVisibility": "show",
+                "y2AxisAbbreviation": "auto",
+                "y2AxisScale": "linear",
+                "y2AxisTitleVisibility": "show",
+                "yAxisAbbreviation": "auto",
+                "yAxisScale": "linear",
+                "yAxisTitleVisibility": "show"
+            },
+            "title": "Network Traffic Timeline.",
+            "type": "splunk.line"
+        },
+        "viz_FK1tRFWu": {
+            "dataSources": {
+                "primary": "ds_Q0dzIdDI"
+            },
+            "options": {
+                "backgroundColor": "#101820",
+                "dataValuesDisplay": "off",
+                "legendDisplay": "right",
+                "legendTruncation": "ellipsisMiddle",
+                "showIndependentYRanges": false,
+                "showOverlayY2Axis": false,
+                "showRoundedY2AxisLabels": false,
+                "showSplitSeries": false,
+                "showY2MajorGridLines": true,
+                "stackMode": "auto",
+                "xAxisLabelRotation": 0,
+                "xAxisTitleVisibility": "show",
+                "y2AxisAbbreviation": "auto",
+                "y2AxisScale": "linear",
+                "y2AxisTitleVisibility": "show",
+                "yAxisAbbreviation": "auto",
+                "yAxisScale": "linear",
+                "yAxisTitleVisibility": "show"
+            },
+            "title": "Unique Destination Ports",
+            "type": "splunk.column"
+        },
+        "viz_YtmB8gQU": {
+            "context": {
+                "convertedColorRange": [
+                    {
+                        "from": 100,
+                        "value": "#dc4e41"
+                    },
+                    {
+                        "from": 70,
+                        "to": 100,
+                        "value": "#f1813f"
+                    },
+                    {
+                        "from": 30,
+                        "to": 70,
+                        "value": "#f8be34"
+                    },
+                    {
+                        "from": 0,
+                        "to": 30,
+                        "value": "#0877a6"
+                    },
+                    {
+                        "to": 0,
+                        "value": "#53a051"
+                    }
+                ]
+            },
+            "dataSources": {
+                "primary": "ds_gaxfXG4y"
+            },
+            "options": {
+                "backgroundColor": "#101820",
+                "majorColor": "#22C55E",
+                "numberPrecision": 0,
+                "shouldUseThousandSeparators": true,
+                "sparklineDisplay": "below",
+                "trendDisplay": "absolute",
+                "unitPosition": "after"
+            },
+            "title": "Baseline Network Events",
+            "type": "splunk.singlevalue"
+        },
+        "viz_Z8scwCVE": {
+            "dataSources": {
+                "primary": "ds_hb3HZWjL"
+            },
+            "options": {
+                "backgroundColor": "#171820",
+                "count": 50,
+                "dataOverlayMode": "none",
+                "drilldown": "none",
+                "showInternalFields": false,
+                "showRowNumbers": false,
+                "tableFormat": {
+                    "headerBackgroundColor": "> backgroundColor | setColorChannel(tableHeaderBackgroundColorConfig)",
+                    "headerColor": "> headerBackgroundColor | maxContrast(tableRowColorMaxContrast)",
+                    "rowBackgroundColors": "> table | seriesByIndex(0) | pick(tableAltRowBackgroundColorsByBackgroundColor)",
+                    "rowColors": "> rowBackgroundColors | maxContrast(tableRowColorMaxContrast)"
+                }
+            },
+            "title": "TCP SYN Port Scan Detection",
+            "type": "splunk.table"
+        },
+        "viz_go7Juoqv": {
+            "context": {
+                "convertedColorRange": [
+                    {
+                        "from": 100,
+                        "value": "#dc4e41"
+                    },
+                    {
+                        "from": 70,
+                        "to": 100,
+                        "value": "#f1813f"
+                    },
+                    {
+                        "from": 30,
+                        "to": 70,
+                        "value": "#f8be34"
+                    },
+                    {
+                        "from": 0,
+                        "to": 30,
+                        "value": "#0877a6"
+                    },
+                    {
+                        "to": 0,
+                        "value": "#53a051"
+                    }
+                ]
+            },
+            "dataSources": {
+                "primary": "ds_oGYNuQCm"
+            },
+            "options": {
+                "backgroundColor": "#101820",
+                "majorColor": "#EF4444",
+                "numberPrecision": 0,
+                "shouldUseThousandSeparators": true,
+                "sparklineDisplay": "below",
+                "trendDisplay": "absolute",
+                "unitPosition": "after"
+            },
+            "title": "Attack Dataset Events",
+            "type": "splunk.singlevalue"
+        },
+        "viz_iqIvmMaG": {
+            "dataSources": {
+                "primary": "ds_ZDt9juRK"
+            },
+            "options": {
+                "backgroundColor": "#101820",
+                "dataValuesDisplay": "off",
+                "legendDisplay": "right",
+                "legendTruncation": "ellipsisMiddle",
+                "showIndependentYRanges": false,
+                "showOverlayY2Axis": false,
+                "showRoundedY2AxisLabels": false,
+                "showSplitSeries": false,
+                "showY2MajorGridLines": true,
+                "stackMode": "auto",
+                "xAxisLabelRotation": 0,
+                "xAxisTitleVisibility": "show",
+                "y2AxisAbbreviation": "auto",
+                "y2AxisScale": "linear",
+                "y2AxisTitleVisibility": "show",
+                "yAxisAbbreviation": "auto",
+                "yAxisScale": "linear",
+                "yAxisTitleVisibility": "show"
+            },
+            "title": "Baseline vs Attack Comparison",
+            "type": "splunk.column"
+        },
+        "viz_nMK4q2hx": {
+            "context": {
+                "convertedColorRange": [
+                    {
+                        "from": 100,
+                        "value": "#dc4e41"
+                    },
+                    {
+                        "from": 70,
+                        "to": 100,
+                        "value": "#f1813f"
+                    },
+                    {
+                        "from": 30,
+                        "to": 70,
+                        "value": "#f8be34"
+                    },
+                    {
+                        "from": 0,
+                        "to": 30,
+                        "value": "#0877a6"
+                    },
+                    {
+                        "to": 0,
+                        "value": "#53a051"
+                    }
+                ]
+            },
+            "dataSources": {
+                "primary": "ds_VwLnCVdK"
+            },
+            "options": {
+                "backgroundColor": "#101820",
+                "majorColor": "#FFFFFF",
+                "numberPrecision": 0,
+                "shouldUseThousandSeparators": true,
+                "sparklineDisplay": "below",
+                "trendDisplay": "absolute",
+                "unitPosition": "after"
+            },
+            "title": "Total Network Events",
+            "type": "splunk.singlevalue"
+        },
+        "viz_xcGs6fhK": {
+            "dataSources": {
+                "primary": "ds_ccW9O7yD"
+            },
+            "options": {
+                "backgroundColor": "#101820",
+                "dataValuesDisplay": "off",
+                "legendDisplay": "right",
+                "legendTruncation": "ellipsisMiddle",
+                "showIndependentYRanges": false,
+                "showOverlayY2Axis": false,
+                "showRoundedY2AxisLabels": false,
+                "showSplitSeries": false,
+                "showY2MajorGridLines": true,
+                "stackMode": "auto",
+                "xAxisLabelRotation": 0,
+                "xAxisTitleVisibility": "show",
+                "y2AxisAbbreviation": "auto",
+                "y2AxisScale": "linear",
+                "y2AxisTitleVisibility": "show",
+                "yAxisAbbreviation": "auto",
+                "yAxisScale": "linear",
+                "yAxisTitleVisibility": "show"
+            },
+            "title": "TCP SYN Analysis",
+            "type": "splunk.column"
+        }
+    },
+    "dataSources": {
+        "ds_GSCH0BOS": {
+            "name": "TCP SYN Port Scan Detection search",
+            "options": {
+                "query": "index=network_lab sourcetype=network_packets_csv tcp_flags_syn=\"True\" tcp_flags_ack=\"False\"\n| eval _time=tonumber(frame_time_epoch)\n| bin _time span=10s\n| stats count AS syn_packets dc(tcp_dstport) AS unique_ports BY _time ip_src ip_dst\n| where unique_ports >= 50\n| eval detection=\"Potential TCP SYN Port Scan\"\n| rename ip_src AS source_ip ip_dst AS destination_ip\n| table _time source_ip destination_ip syn_packets unique_ports detection\n| sort - unique_ports",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_Q0dzIdDI": {
+            "name": "Unique Destination Ports search",
+            "options": {
+                "query": "index=network_lab sourcetype=network_packets_csv tcp_flags_syn=\"True\" tcp_flags_ack=\"False\"\n| eval traffic_type=case(source=\"lab_baseline.csv\",\"Baseline\",source=\"attack_scan.csv\",\"Attack\")\n| stats dc(tcp_dstport) AS unique_destination_ports BY traffic_type",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_VwLnCVdK": {
+            "name": "Total Network Events search",
+            "options": {
+                "query": "index=network_lab sourcetype=network_packets_csv\n| stats count AS total_events",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_ZDt9juRK": {
+            "name": "Baseline vs Attack Comparison search",
+            "options": {
+                "query": "index=network_lab sourcetype=network_packets_csv\n| eval traffic_type=case(source=\"lab_baseline.csv\",\"Baseline\",source=\"attack_scan.csv\",\"Attack\")\n| stats count AS events BY traffic_type\n| sort - events",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_cLtgupy0": {
+            "name": "Network Traffic Timeline. search",
+            "options": {
+                "query": "index=network_lab sourcetype=network_packets_csv\n| eval _time=tonumber(frame_time_epoch)\n| eval traffic_type=case(source=\"lab_baseline.csv\",\"Baseline\",source=\"attack_scan.csv\",\"Attack\")\n| timechart span=1s count BY traffic_type limit=0 useother=f usenull=f",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_ccW9O7yD": {
+            "name": "TCP SYN Analysis search",
+            "options": {
+                "query": "index=network_lab sourcetype=network_packets_csv tcp_flags_syn=\"True\" tcp_flags_ack=\"False\"\n| eval traffic_type=case(source=\"lab_baseline.csv\",\"Baseline\",source=\"attack_scan.csv\",\"Attack\")\n| stats count AS syn_packets BY traffic_type",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_gaxfXG4y": {
+            "name": "Baseline Network Events search",
+            "options": {
+                "query": "index=network_lab sourcetype=network_packets_csv source=\"lab_baseline.csv\"\n| stats count AS baseline_events",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_hb3HZWjL": {
+            "name": "TCP SYN Port Scan Detection search 2",
+            "options": {
+                "query": "index=network_lab sourcetype=network_packets_csv tcp_flags_syn=\"True\" tcp_flags_ack=\"False\"\n| eval _time=tonumber(frame_time_epoch)\n| bin _time span=10s\n| stats count AS syn_packets dc(tcp_dstport) AS unique_ports BY _time ip_src ip_dst\n| where unique_ports >= 50\n| eval detection=\"Potential TCP SYN Port Scan\"\n| rename ip_src AS source_ip ip_dst AS destination_ip\n| table _time source_ip destination_ip syn_packets unique_ports detection\n| sort - unique_ports",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        },
+        "ds_oGYNuQCm": {
+            "name": "Attack Dataset Events search",
+            "options": {
+                "query": "index=network_lab sourcetype=network_packets_csv source=\"attack_scan.csv\"\n| stats count AS attack_events",
+                "queryParameters": {
+                    "earliest": "0",
+                    "sampleRatio": 1
+                }
+            },
+            "type": "ds.search"
+        }
+    },
+    "layout": {
+        "globalInputs": [
+            "input_global_trp"
+        ],
+        "layoutDefinitions": {
+            "layout_1": {
+                "options": {
+                    "height": 960,
+                    "width": 1440
+                },
+                "structure": [
+                    {
+                        "item": "viz_Z8scwCVE",
+                        "position": {
+                            "h": 300,
+                            "w": 1440,
+                            "x": 0,
+                            "y": 1940
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_nMK4q2hx",
+                        "position": {
+                            "h": 309,
+                            "w": 720,
+                            "x": 0,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_YtmB8gQU",
+                        "position": {
+                            "h": 309,
+                            "w": 720,
+                            "x": 720,
+                            "y": 0
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_go7Juoqv",
+                        "position": {
+                            "h": 300,
+                            "w": 1440,
+                            "x": 0,
+                            "y": 309
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_iqIvmMaG",
+                        "position": {
+                            "h": 392,
+                            "w": 1440,
+                            "x": 0,
+                            "y": 609
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_xcGs6fhK",
+                        "position": {
+                            "h": 339,
+                            "w": 1440,
+                            "x": 0,
+                            "y": 1001
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_FK1tRFWu",
+                        "position": {
+                            "h": 300,
+                            "w": 1440,
+                            "x": 0,
+                            "y": 1340
+                        },
+                        "type": "block"
+                    },
+                    {
+                        "item": "viz_2LbIXi4P",
+                        "position": {
+                            "h": 300,
+                            "w": 1440,
+                            "x": 0,
+                            "y": 1640
+                        },
+                        "type": "block"
+                    }
+                ],
+                "type": "grid"
+            }
+        },
+        "options": {},
+        "tabs": {
+            "items": [
+                {
+                    "label": "New tab",
+                    "layoutId": "layout_1"
+                }
+            ]
+        }
+    },
+    "applicationProperties": {}
+}

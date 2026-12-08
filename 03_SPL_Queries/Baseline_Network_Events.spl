@@ -1,0 +1,2 @@
+index=network_lab sourcetype=network_packets_csv source="lab_baseline.csv"
+| stats count AS baseline_events

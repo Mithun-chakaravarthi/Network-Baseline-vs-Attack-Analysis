@@ -1,0 +1,2 @@
+index=network_lab sourcetype=network_packets_csv
+| stats count AS total_events

@@ -1,0 +1,9 @@
+index=network_lab sourcetype=network_packets_csv tcp_flags_syn="True" tcp_flags_ack="False"
+| eval _time=tonumber(frame_time_epoch)
+| bin _time span=10s
+| stats count AS syn_packets dc(tcp_dstport) AS unique_ports BY _time ip_src ip_dst
+| where unique_ports >= 50
+| eval detection="Potential TCP SYN Port Scan"
+| rename ip_src AS source_ip ip_dst AS destination_ip
+| table _time source_ip destination_ip syn_packets unique_ports detection
+| sort - unique_ports

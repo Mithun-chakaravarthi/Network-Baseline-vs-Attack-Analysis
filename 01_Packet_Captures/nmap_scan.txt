@@ -1,0 +1,9 @@
+# Nmap 7.99 scan initiated Fri Nov 27 11:40:04 2026 as: /usr/lib/nmap/nmap -sS -Pn -p 1-10000 -oN /home/lee/nmap_scan.txt 10.10.10.2
+Nmap scan report for 10.10.10.2
+Host is up (0.000048s latency).
+Not shown: 9999 closed tcp ports (reset)
+PORT     STATE SERVICE
+8080/tcp open  http-proxy
+MAC Address: 9E:48:4B:57:5C:CA (Unknown)
+
+# Nmap done at Fri Nov 27 11:40:08 2026 -- 1 IP address (1 host up) scanned in 4.06 seconds

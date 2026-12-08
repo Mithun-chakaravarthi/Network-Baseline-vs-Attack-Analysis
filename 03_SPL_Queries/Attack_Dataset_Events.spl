@@ -1,0 +1,2 @@
+index=network_lab sourcetype=network_packets_csv source="attack_scan.csv"
+| stats count AS attack_events
